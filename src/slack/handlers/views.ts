@@ -37,7 +37,7 @@ export const createPollSubmissionSchema = z.object({
     .max(200, 'Option 4 must not exceed 200 characters')
     .optional(),
   quorumTarget: z
-    .number({ invalid_type_error: 'Quorum target must be an integer between 51 and 100' })
+    .number({ error: 'Quorum target must be an integer between 51 and 100' })
     .int('Quorum target must be an integer between 51 and 100')
     .min(51, 'Quorum requires a strict majority (51% to 100%)')
     .max(100, 'Quorum target must be between 51 and 100')

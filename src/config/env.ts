@@ -5,7 +5,7 @@ dotenv.config();
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.string().transform(Number).default('3000'),
+  PORT: z.string().transform(Number).prefault('3000'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   APP_SECRET_SALT: z.string().min(16, 'APP_SECRET_SALT must be at least 16 characters'),
   SLACK_SIGNING_SECRET: z.string().min(1, 'SLACK_SIGNING_SECRET is required'),
