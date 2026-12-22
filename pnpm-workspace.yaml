@@ -3,3 +3,11 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: true
   prisma: true
+# Prisma 6.19.3 (last 6.x) pins these two exactly in @prisma/config, so the
+# patched versions can only arrive through overrides. Both are used by the
+# prisma CLI only (config loading), never by the runtime client.
+#   effect: GHSA-7589-6fvf-x4pw (ReDoS in Schema.TemplateLiteral), fixed in 3.22.1
+#   deepmerge-ts: GHSA-ggr8-5vv4-36mx (stack exhaustion), fixed in 8.0.0
+overrides:
+  effect: 3.22.1
+  deepmerge-ts: 8.0.3
