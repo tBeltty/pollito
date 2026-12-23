@@ -9,7 +9,8 @@
  * Fix: https://github.com/prisma/orm/pull/30701 (merged for 7.11.0)
  * Failed COMMIT: https://github.com/prisma/orm/issues/29933
  *
- * Once a stable release includes both fixes, delete SerializedSqliteAdapter.
+ * Once a stable release includes both fixes, delete the turn queue in
+ * SerializedSqliteAdapter and keep its synchronous setting.
  * rejectGeneralClientInsideTransactions is still useful then: the upstream fix
  * also makes such a query wait for the transaction that is waiting for it.
  */
@@ -38,6 +39,9 @@ function createTurnQueue(): () => Promise<Release> {
 export class SerializedSqliteAdapter extends PrismaBetterSqlite3 {
   override async connect(): Promise<SqliteConnection> {
     const connection = await super.connect();
+    // better-sqlite3 defaults to NORMAL in WAL mode, where a power cut can lose
+    // the last commits. Prisma 6 used FULL.
+    await connection.executeScript('PRAGMA synchronous = FULL;');
     const queryRaw = connection.queryRaw.bind(connection);
     const executeRaw = connection.executeRaw.bind(connection);
     const startTransaction = connection.startTransaction.bind(connection);

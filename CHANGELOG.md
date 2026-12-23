@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Node.js 20.19, 22.12 or 24 is now the minimum on each supported line.
 - The Prisma client is generated into `src/generated/prisma` by `pnpm build`, `pnpm dev` and `pnpm test`; `prisma db push` no longer generates it.
 - Queries wait while a database transaction is open, so a rejected vote that rolls back cannot undo another write in progress. Using the general database client inside a transaction fails at once with a clear error.
+- Commits stay fully synced to disk (`synchronous = FULL`), as they were with Prisma 6.
+- The deployment job runs only when the workflow is started by hand.
 
 ### Security
 - Updated transitive runtime dependencies with published advisories: `ws` 8.23.4, `body-parser` 2.4.0, `follow-redirects` 1.16.3 and `semver` 7.8.6.
