@@ -4,13 +4,11 @@ allowBuilds:
   better-sqlite3: true
   esbuild: true
   prisma: true
-# Prisma 7.10.1 pins these exactly, so the patched versions can only arrive
-# through overrides. They are used by the prisma CLI only, never by the runtime
-# client.
+# Prisma 7.10.1 pins these two exactly in @prisma/config, so the patched
+# versions can only arrive through overrides. Both are used by the prisma CLI
+# only (config loading), never by the runtime client.
 #   effect: GHSA-7589-6fvf-x4pw (ReDoS in Schema.TemplateLiteral), fixed in 3.22.1
 #   deepmerge-ts: GHSA-ggr8-5vv4-36mx (stack exhaustion), fixed in 8.0.0
-#   mysql2: GHSA-f763-mv98-7rv9 (SQL injection, unused with SQLite), fixed in 3.24.7
 overrides:
   effect: 3.22.1
   deepmerge-ts: 8.0.3
-  mysql2: 3.24.7
