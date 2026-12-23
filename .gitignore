@@ -5,6 +5,7 @@ node_modules/
 # Build artifacts
 dist/
 build/
+src/generated/
 *.tsbuildinfo
 
 # Environment and secrets

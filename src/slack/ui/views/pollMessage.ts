@@ -1,5 +1,5 @@
 import type { Block, KnownBlock } from '@slack/web-api';
-import type { Poll, PollOption } from '@prisma/client';
+import type { Poll, PollOption } from '../../../generated/prisma/client.js';
 import { defaultTranslator, type Translator } from '../../../i18n/index.js';
 import { NUDGE_COOLDOWN_HOURS } from '../../../config/limits.js';
 

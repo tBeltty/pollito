@@ -98,7 +98,7 @@ pnpm db:generate
 pnpm test
 ```
 
-You need Node.js 22 and pnpm. Tests use a local SQLite file and mock the Slack API.
+You need Node.js 22.12 or newer (24 also works) and pnpm. Tests use a local SQLite file and mock the Slack API.
 
 ## Languages
 

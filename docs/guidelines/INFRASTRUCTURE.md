@@ -20,7 +20,7 @@ When co-hosting Pollito alongside other services on the same VPS:
 1. **Dedicated Directory**: Pollito lives in its own root directory (`/home/jhonatan/pollito`). It must never share files, node_modules, or virtualenvs with other projects.
 2. **Process Supervision**:
    - Managed via PM2 (`pm2 restart pollito --update-env`).
-   - Self-hosted GitHub Actions runner handles automated zero-downtime deployment with automatic rollback on error.
+   - Self-hosted GitHub Actions runner handles zero-downtime deployment with automatic rollback on error. Start it by hand: run the CI/CD workflow on `main`.
 3. **Graceful Shutdown**:
    - Handles `SIGINT` and `SIGTERM` to cleanly close server listeners and Prisma database connections.
 
