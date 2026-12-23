@@ -1,7 +1,7 @@
-import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../generated/prisma/client.js';
 import { env } from '../config/env.js';
 import { resolveDatabaseUrl } from './databaseUrl.js';
+import { rejectGeneralClientInsideTransactions, SerializedSqliteAdapter } from './transactionGuard.js';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -12,8 +12,8 @@ const globalForPrisma = globalThis as unknown as {
  * the adapter defaults to ISO 8601 text, which SQLite never orders or compares
  * correctly against those integers.
  */
-export function createSqliteAdapter(databaseUrl: string): PrismaBetterSqlite3 {
-  return new PrismaBetterSqlite3(
+export function createSqliteAdapter(databaseUrl: string): SerializedSqliteAdapter {
+  return new SerializedSqliteAdapter(
     { url: resolveDatabaseUrl(databaseUrl) },
     { timestampFormat: 'unixepoch-ms' }
   );
@@ -21,10 +21,12 @@ export function createSqliteAdapter(databaseUrl: string): PrismaBetterSqlite3 {
 
 export const prisma =
   globalForPrisma.prisma ??
-  new PrismaClient({
-    adapter: createSqliteAdapter(env.DATABASE_URL),
-    log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
-  });
+  rejectGeneralClientInsideTransactions(
+    new PrismaClient({
+      adapter: createSqliteAdapter(env.DATABASE_URL),
+      log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+    })
+  );
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
