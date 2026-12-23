@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Updated transitive runtime dependencies with published advisories: `ws` 8.23.4, `body-parser` 2.4.0, `follow-redirects` 1.16.3 and `semver` 7.8.6.
-- Prisma CLI configuration loading now uses `effect` 3.22.1 and `deepmerge-ts` 8.0.3 (pinned through overrides because Prisma pins older versions exactly).
+- The Prisma CLI now uses `effect` 3.22.1, `deepmerge-ts` 8.0.3 and `mysql2` 3.25.0 (pinned through overrides because Prisma pins older versions exactly).
 - Moved `zod` to 4.6.x. Slack modal validation messages and environment parsing behave as before and are covered by new tests.
 - Development tooling: `vitest` 4.1.12 (replaces `tinypool` 1.x) and `vite` 7.3.8.
 
