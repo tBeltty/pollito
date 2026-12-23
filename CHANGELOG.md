@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Moved from Prisma 6 to Prisma 7.10.1 with the `better-sqlite3` driver adapter. Existing databases keep working without a data migration: dates stay stored as Unix milliseconds, and a relative `DATABASE_URL` still starts at the `prisma/` directory.
+- Node.js 20.19, 22.12 or 24 is now the minimum on each supported line.
+- The Prisma client is generated into `src/generated/prisma` by `pnpm build`, `pnpm dev` and `pnpm test`; `prisma db push` no longer generates it.
+
 ### Security
 - Updated transitive runtime dependencies with published advisories: `ws` 8.23.4, `body-parser` 2.4.0, `follow-redirects` 1.16.3 and `semver` 7.8.6.
-- Prisma CLI configuration loading now uses `effect` 3.22.1 and `deepmerge-ts` 8.0.3 (pinned through overrides because Prisma 6 pins older versions exactly).
+- Prisma CLI configuration loading now uses `effect` 3.22.1 (pinned through an override because Prisma pins an older version exactly) and `deepmerge-ts` 8.0.2.
 - Moved `zod` to 4.6.x. Slack modal validation messages and environment parsing behave as before and are covered by new tests.
 - Development tooling: `vitest` 4.1.12 (replaces `tinypool` 1.x) and `vite` 7.3.8.
 

@@ -2,13 +2,16 @@
   "name": "pollito",
   "version": "0.3.1",
   "description": "Native Slack polling with live quorum auto-closing, double-urn secret ballots, and App Home analytics.",
+  "engines": {
+    "node": "^20.19 || ^22.12 || >=24.0"
+  },
   "main": "dist/index.js",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
+    "dev": "prisma generate && tsx watch src/index.ts",
+    "build": "prisma generate && tsc",
     "start": "node dist/index.js",
-    "test": "DATABASE_URL=\"file:./test.db\" prisma db push --skip-generate && vitest run",
+    "test": "prisma generate && DATABASE_URL=\"file:./test.db\" prisma db push && vitest run",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:studio": "prisma studio"
@@ -24,7 +27,8 @@
   "author": "TBelt Online",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
-    "@prisma/client": "^6.4.0",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
     "@slack/bolt": "^4.2.1",
     "@slack/web-api": "^7.8.0",
     "dotenv": "^16.4.7",
@@ -32,7 +36,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.9",
-    "prisma": "^6.4.0",
+    "prisma": "7.10.1",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vite": "^7.3.8",
