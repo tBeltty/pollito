@@ -33,7 +33,7 @@ If you discover a potential security vulnerability in Pollito, please report it 
 
 - **Initial Acknowledgment**: Within 3 business days of report receipt.
 - **Triage & Assessment**: Within 7 days, with an initial severity classification.
-- **Patch Release**: Critical security fixes will be deployed to production via our continuous deployment pipeline immediately upon verification.
+- **Patch Release**: Critical security fixes will be deployed to production immediately upon verification.
 - **Credit**: We will gladly credit your responsible disclosure in our release notes and changelog once the fix is deployed.
 
 ---
