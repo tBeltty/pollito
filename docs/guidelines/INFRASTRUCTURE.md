@@ -1,6 +1,6 @@
 # Infrastructure & Deployment Standards
 
-This document specifies the operational standards for hosting Pollito on a dedicated production VPS (`mi-vps`).
+This document specifies the operational standards for hosting Pollito in production.
 
 ---
 
@@ -15,12 +15,12 @@ Pollito connects to Slack through **HTTPReceiver** with Nginx reverse proxy and 
 
 ## 2. Server Isolation & Multi-Project Safety
 
-When co-hosting Pollito alongside other services on the same VPS:
+When co-hosting Pollito alongside other services on the same server:
 
-1. **Dedicated Directory**: Pollito lives in its own root directory (`/home/jhonatan/pollito`). It must never share files, node_modules, or virtualenvs with other projects.
+1. **Dedicated Directory**: Pollito lives in its own root directory. It must never share files, node_modules, or virtualenvs with other projects.
 2. **Process Supervision**:
-   - Managed via PM2 (`pm2 restart pollito --update-env`).
-   - Self-hosted GitHub Actions runner handles zero-downtime deployment with automatic rollback on error. Start it by hand: run the CI/CD workflow on `main`.
+   - Runs as a Docker Compose service. The status probe (`dist/status/probe.js`) runs once a minute in its own container.
+   - Published by hand, with a backup first and an automatic rollback if `/healthz` does not answer. The deploy job in `ci.yml` targets the previous server and PM2: do not run it.
 3. **Graceful Shutdown**:
    - Handles `SIGINT` and `SIGTERM` to cleanly close server listeners and Prisma database connections.
 
